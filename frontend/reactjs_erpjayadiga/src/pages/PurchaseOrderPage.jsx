@@ -58,9 +58,9 @@ const PurchaseOrderPage = () => {
       const token = localStorage.getItem("token");
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const [resPurchaseOrders, resClients, resProjects] = await Promise.all([
-        axios.get("http://127.0.0.1:8000/api/purchase-orders", config),
-        axios.get("http://127.0.0.1:8000/api/clients", config),
-        axios.get("http://127.0.0.1:8000/api/projects", config),
+        axios.get(import.meta.env.VITE_API_URL + "/purchase-orders", config),
+        axios.get(import.meta.env.VITE_API_URL + "/clients", config),
+        axios.get(import.meta.env.VITE_API_URL + "/projects", config),
       ]);
       setPurchaseOrders(resPurchaseOrders.data.data);
       setClients(resClients.data.data);
@@ -299,7 +299,7 @@ const PurchaseOrderPage = () => {
       const config = { headers: { Authorization: `Bearer ${token}` } };
       if (isEditMode) {
         await axios.put(
-          `http://127.0.0.1:8000/api/purchase-orders/${editId}`,
+          `${import.meta.env.VITE_API_URL}/purchase-orders/${editId}`,
           payload,
           config,
         );
@@ -310,7 +310,7 @@ const PurchaseOrderPage = () => {
           showConfirmButton: false,
         });
       } else {
-        await axios.post("http://127.0.0.1:8000/api/purchase-orders", payload, config);
+        await axios.post(import.meta.env.VITE_API_URL + "/purchase-orders", payload, config);
         Swal.fire({
           icon: "success",
           title: "Berhasil!",
@@ -342,7 +342,7 @@ const PurchaseOrderPage = () => {
       if (result.isConfirmed) {
         try {
           const token = localStorage.getItem("token");
-          await axios.delete(`http://127.0.0.1:8000/api/purchase-orders/${id}`, {
+          await axios.delete(`${import.meta.env.VITE_API_URL}/purchase-orders/${id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
           Swal.fire({

@@ -36,9 +36,9 @@ const LoginPage = () => {
               PT Jaya Diga Innovation
             </h2>
             <p className="text-blue-100/80 text-lg leading-relaxed">
-              Solusi terpercaya untuk <strong>Konstruksi Baja</strong>,
-              <strong> Fabrikasi Industri</strong>, dan spesialis pembuatan
-              <strong> Custom Playground</strong> berkualitas tinggi.
+              Solusi terpercaya untuk <strong>Custom Playground</strong>,
+              <strong> Fabricration</strong>, dan
+              <strong> Construction</strong> berkualitas.
             </p>
           </div>
 

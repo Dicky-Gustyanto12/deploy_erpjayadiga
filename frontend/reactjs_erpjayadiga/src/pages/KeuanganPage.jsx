@@ -54,13 +54,13 @@ const KeuanganPage = () => {
       // Tarik 3 API sekaligus: Incomes, Expenses, Invoices
       const [resIncomes, resExpenses, resInvoices] = await Promise.all([
         axios
-          .get("http://127.0.0.1:8000/api/incomes", config)
+          .get(import.meta.env.VITE_API_URL + "/incomes", config)
           .catch(() => ({ data: { data: [] } })),
         axios
-          .get("http://127.0.0.1:8000/api/expenses", config)
+          .get(import.meta.env.VITE_API_URL + "/expenses", config)
           .catch(() => ({ data: { data: [] } })),
         axios
-          .get("http://127.0.0.1:8000/api/invoices", config)
+          .get(import.meta.env.VITE_API_URL + "/invoices", config)
           .catch(() => ({ data: { data: [] } })),
       ]);
 
@@ -206,8 +206,8 @@ const KeuanganPage = () => {
 
       const endpoint = formData.type === "in" ? "incomes" : "expenses";
       const url = isEditMode
-        ? `http://127.0.0.1:8000/api/${endpoint}/${editId}`
-        : `http://127.0.0.1:8000/api/${endpoint}`;
+        ? `${import.meta.env.VITE_API_URL}/${endpoint}/${editId}`
+        : `${import.meta.env.VITE_API_URL}/${endpoint}`;
 
       if (isEditMode) {
         await axios.put(url, payload, config);
@@ -263,7 +263,7 @@ const KeuanganPage = () => {
           const token = localStorage.getItem("token");
           const endpoint = type === "in" ? "incomes" : "expenses";
 
-          await axios.delete(`http://127.0.0.1:8000/api/${endpoint}/${id}`, {
+          await axios.delete(`${import.meta.env.VITE_API_URL}/${endpoint}/${id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 

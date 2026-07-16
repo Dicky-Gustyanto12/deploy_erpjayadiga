@@ -73,10 +73,10 @@ const InvoicePage = () => {
       const token = localStorage.getItem("token");
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const [resInvoices, resClients, resProjects, resPurchaseOrders] = await Promise.all([
-        axios.get("http://127.0.0.1:8000/api/invoices", config),
-        axios.get("http://127.0.0.1:8000/api/clients", config),
-        axios.get("http://127.0.0.1:8000/api/projects", config),
-        axios.get("http://127.0.0.1:8000/api/purchase-orders", config),
+        axios.get(import.meta.env.VITE_API_URL + "/invoices", config),
+        axios.get(import.meta.env.VITE_API_URL + "/clients", config),
+        axios.get(import.meta.env.VITE_API_URL + "/projects", config),
+        axios.get(import.meta.env.VITE_API_URL + "/purchase-orders", config),
       ]);
       setInvoices(resInvoices.data.data);
       setClients(resClients.data.data);
@@ -323,7 +323,7 @@ const InvoicePage = () => {
       const config = { headers: { Authorization: `Bearer ${token}` } };
       if (isEditMode) {
         await axios.put(
-          `http://127.0.0.1:8000/api/invoices/${editId}`,
+          `${import.meta.env.VITE_API_URL}/invoices/${editId}`,
           payload,
           config,
         );
@@ -334,7 +334,7 @@ const InvoicePage = () => {
           showConfirmButton: false,
         });
       } else {
-        await axios.post("http://127.0.0.1:8000/api/invoices", payload, config);
+        await axios.post(import.meta.env.VITE_API_URL + "/invoices", payload, config);
         Swal.fire({
           icon: "success",
           title: "Berhasil!",
@@ -366,7 +366,7 @@ const InvoicePage = () => {
       if (result.isConfirmed) {
         try {
           const token = localStorage.getItem("token");
-          await axios.delete(`http://127.0.0.1:8000/api/invoices/${id}`, {
+          await axios.delete(`${import.meta.env.VITE_API_URL}/invoices/${id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
           Swal.fire({

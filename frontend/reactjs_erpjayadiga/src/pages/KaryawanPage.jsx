@@ -34,7 +34,7 @@ const KaryawanPage = () => {
   const fetchEmployees = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await axios.get("http://127.0.0.1:8000/api/employees", {
+      const response = await axios.get(import.meta.env.VITE_API_URL + "/employees", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setEmployees(response.data.data);
@@ -111,7 +111,7 @@ const KaryawanPage = () => {
       if (isEditMode) {
         // Proses UPDATE data (PUT)
         await axios.put(
-          `http://127.0.0.1:8000/api/employees/${editId}`,
+          `${import.meta.env.VITE_API_URL}/employees/${editId}`,
           formData,
           {
             headers: { Authorization: `Bearer ${token}` },
@@ -126,7 +126,7 @@ const KaryawanPage = () => {
         });
       } else {
         // Proses CREATE data (POST)
-        await axios.post("http://127.0.0.1:8000/api/employees", formData, {
+        await axios.post(import.meta.env.VITE_API_URL + "/employees", formData, {
           headers: { Authorization: `Bearer ${token}` },
         });
         Swal.fire({
@@ -169,7 +169,7 @@ const KaryawanPage = () => {
       if (result.isConfirmed) {
         try {
           const token = localStorage.getItem("token");
-          await axios.delete(`http://127.0.0.1:8000/api/employees/${id}`, {
+          await axios.delete(`${import.meta.env.VITE_API_URL}/employees/${id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 

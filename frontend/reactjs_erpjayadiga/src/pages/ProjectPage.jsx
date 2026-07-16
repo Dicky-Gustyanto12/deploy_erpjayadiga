@@ -51,8 +51,8 @@ const ProjectPage = () => {
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
       const [resProjects, resClients] = await Promise.all([
-        axios.get("http://127.0.0.1:8000/api/projects", config),
-        axios.get("http://127.0.0.1:8000/api/clients", config),
+        axios.get(import.meta.env.VITE_API_URL + "/projects", config),
+        axios.get(import.meta.env.VITE_API_URL + "/clients", config),
       ]);
 
       setProjects(resProjects.data.data);
@@ -133,7 +133,7 @@ const ProjectPage = () => {
       if (isEditMode) {
         // PUT data lengkap ke Laravel termasuk 'status'
         await axios.put(
-          `http://127.0.0.1:8000/api/projects/${editId}`,
+          `${import.meta.env.VITE_API_URL}/projects/${editId}`,
           formData,
           { headers: { Authorization: `Bearer ${token}` } },
         );
@@ -146,7 +146,7 @@ const ProjectPage = () => {
         });
       } else {
         // POST data lengkap ke Laravel termasuk 'status'
-        await axios.post("http://127.0.0.1:8000/api/projects", formData, {
+        await axios.post(import.meta.env.VITE_API_URL + "/projects", formData, {
           headers: { Authorization: `Bearer ${token}` },
         });
         Swal.fire({
@@ -189,7 +189,7 @@ const ProjectPage = () => {
       if (result.isConfirmed) {
         try {
           const token = localStorage.getItem("token");
-          await axios.delete(`http://127.0.0.1:8000/api/projects/${id}`, {
+          await axios.delete(`${import.meta.env.VITE_API_URL}/projects/${id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 

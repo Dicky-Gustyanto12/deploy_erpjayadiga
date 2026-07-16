@@ -33,7 +33,7 @@ const ClientPage = () => {
   const fetchClients = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await axios.get("http://127.0.0.1:8000/api/clients", {
+      const response = await axios.get(import.meta.env.VITE_API_URL + "/clients", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setClients(response.data.data);
@@ -98,7 +98,7 @@ const ClientPage = () => {
 
       if (isEditMode) {
         await axios.put(
-          `http://127.0.0.1:8000/api/clients/${editId}`,
+          `${import.meta.env.VITE_API_URL}/clients/${editId}`,
           formData,
           {
             headers: { Authorization: `Bearer ${token}` },
@@ -112,7 +112,7 @@ const ClientPage = () => {
           showConfirmButton: false,
         });
       } else {
-        await axios.post("http://127.0.0.1:8000/api/clients", formData, {
+        await axios.post(import.meta.env.VITE_API_URL + "/clients", formData, {
           headers: { Authorization: `Bearer ${token}` },
         });
         Swal.fire({
@@ -155,7 +155,7 @@ const ClientPage = () => {
       if (result.isConfirmed) {
         try {
           const token = localStorage.getItem("token");
-          await axios.delete(`http://127.0.0.1:8000/api/clients/${id}`, {
+          await axios.delete(`${import.meta.env.VITE_API_URL}/clients/${id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 
