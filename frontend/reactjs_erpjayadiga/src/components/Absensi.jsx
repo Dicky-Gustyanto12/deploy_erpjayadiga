@@ -1,7 +1,7 @@
 import React from 'react';
-import { UserCheck, UserX, Clock, Calendar as CalendarIcon } from 'lucide-react';
+import { UserCheck, UserX, Clock, Calendar as CalendarIcon, Edit, Trash2 } from 'lucide-react';
 
-const Absensi = ({ data = [] }) => { // Tambahkan default value []
+const Absensi = ({ data = [], onEdit, onDelete }) => {
   return (
     <div className="space-y-6">
       {/* Ringkasan Statistik */}
@@ -44,6 +44,7 @@ const Absensi = ({ data = [] }) => { // Tambahkan default value []
               <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase">Divisi</th>
               <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase">Jam Masuk</th>
               <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase text-center">Status</th>
+              <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase text-center">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -61,11 +62,29 @@ const Absensi = ({ data = [] }) => { // Tambahkan default value []
                       {item.status}
                     </span>
                   </td>
+                  <td className="px-6 py-4 text-center">
+                    <div className="flex items-center justify-center gap-3">
+                      <button
+                        onClick={() => onEdit(item)}
+                        className="text-amber-500 hover:text-amber-700 transition cursor-pointer"
+                        title="Edit Absensi"
+                      >
+                        <Edit size={16} />
+                      </button>
+                      <button
+                        onClick={() => onDelete(item.id)}
+                        className="text-red-500 hover:text-red-700 transition cursor-pointer"
+                        title="Hapus Absensi"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  </td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan="4" className="px-6 py-10 text-center text-gray-400 italic">
+                <td colSpan="5" className="px-6 py-10 text-center text-gray-400 italic">
                   Data tidak ditemukan...
                 </td>
               </tr>

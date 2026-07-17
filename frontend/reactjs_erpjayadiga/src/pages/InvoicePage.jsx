@@ -14,6 +14,7 @@ import {
   ChevronUp,
   ChevronDown,
   AlignJustify,
+  Calculator,
 } from "lucide-react";
 import Swal from "sweetalert2";
 import PrintableInvoice from "../components/PrintableInvoice";

@@ -446,11 +446,17 @@ const PurchaseOrderPage = () => {
                     </td>
                     <td className="py-4 px-6 text-center">
                       <span
-                        className={`px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider border ${(inv.status || "PENDING").toUpperCase() === "LUNAS" ? "bg-green-100 text-green-700 border-green-200" : "bg-orange-100 text-orange-700 border-orange-200"}`}
+                        className={`px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider border ${
+                          (inv.status || "PENDING").toUpperCase() === "SELESAI"
+                            ? "bg-green-100 text-green-700 border-green-200"
+                            : (inv.status || "PENDING").toUpperCase() === "DISETUJUI"
+                              ? "bg-blue-100 text-blue-700 border-blue-200"
+                              : (inv.status || "PENDING").toUpperCase() === "DITOLAK"
+                                ? "bg-red-100 text-red-700 border-red-200"
+                                : "bg-orange-100 text-orange-700 border-orange-200"
+                        }`}
                       >
-                        {(inv.status || "PENDING").toUpperCase() === "PENDING"
-                          ? "BELUM LUNAS"
-                          : inv.status}
+                        {inv.status || "PENDING"}
                       </span>
                     </td>
                     <td className="py-4 px-6 text-center">
@@ -858,9 +864,10 @@ const PurchaseOrderPage = () => {
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1A3263] outline-none bg-white font-medium text-gray-800"
                   disabled={isSubmitting}
                 >
-                  <option value="Pending">Pending / Belum Lunas</option>
-                  <option value="Lunas">Lunas (Tercatat di Arus Kas)</option>
-                  <option value="Dibatalkan">Dibatalkan</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Disetujui">Disetujui</option>
+                  <option value="Ditolak">Ditolak</option>
+                  <option value="Selesai">Selesai</option>
                 </select>
               </div>
               <div className="flex gap-3 w-full md:w-auto">

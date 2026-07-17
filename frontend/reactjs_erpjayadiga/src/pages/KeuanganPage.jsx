@@ -362,92 +362,125 @@ const KeuanganPage = () => {
         </div>
       </div>
 
-      {/* Tabel Transaksi */}
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-gray-100 flex justify-between items-center">
-          <h3 className="font-bold text-gray-800">
-            Riwayat Transaksi Terakhir
-          </h3>
-          <button className="flex items-center gap-2 text-gray-500 text-sm font-bold hover:text-[#1A3263] cursor-pointer">
-            <Filter size={18} /> Filter
-          </button>
-        </div>
-        <div className="w-full overflow-x-auto">
-          <table className="w-full text-left text-sm min-w-max">
-            <thead className="bg-gray-50 text-gray-400 font-bold uppercase text-[10px]">
-              <tr>
-                <th className="px-6 py-4">Tanggal</th>
-                <th className="px-6 py-4">Keterangan Transaksi</th>
-                <th className="px-6 py-4">Kategori</th>
-                <th className="px-6 py-4 text-right">Nominal</th>
-                <th className="px-6 py-4 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {isLoading ? (
+      {/* Container untuk 2 Tabel Transaksi (Pemasukan & Pengeluaran) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        {/* Tabel Pemasukan */}
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+          <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-green-50/50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-green-100 text-green-600 rounded-lg">
+                <TrendingUp size={20} />
+              </div>
+              <h3 className="font-bold text-gray-800">Riwayat Pemasukan</h3>
+            </div>
+          </div>
+          <div className="w-full overflow-x-auto flex-1">
+            <table className="w-full text-left text-sm min-w-max">
+              <thead className="bg-gray-50 text-gray-400 font-bold uppercase text-[10px]">
                 <tr>
-                  <td
-                    colSpan="5"
-                    className="py-10 text-center text-gray-500 font-medium"
-                  >
-                    Memuat data keuangan...
-                  </td>
+                  <th className="px-4 py-3">Tanggal</th>
+                  <th className="px-4 py-3">Keterangan</th>
+                  <th className="px-4 py-3 text-right">Nominal</th>
+                  <th className="px-4 py-3 text-center">Aksi</th>
                 </tr>
-              ) : transactions.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan="5"
-                    className="py-10 text-center text-gray-500 font-medium"
-                  >
-                    Belum ada riwayat transaksi.
-                  </td>
-                </tr>
-              ) : (
-                transactions.map((t) => (
-                  <tr
-                    key={`${t.type}-${t.id}`}
-                    className="hover:bg-gray-50 transition-colors"
-                  >
-                    <td className="px-6 py-4 text-gray-500">
-                      {formatDate(t.date)}
-                    </td>
-                    <td className="px-6 py-4 font-semibold text-gray-800">
-                      {t.description}
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-[10px] font-bold uppercase tracking-wider border border-gray-200">
-                        {t.category}
-                      </span>
-                    </td>
-                    <td
-                      className={`px-6 py-4 text-right font-bold ${t.type === "in" ? "text-green-600" : "text-red-600"}`}
-                    >
-                      {t.type === "in" ? "+" : "-"} {formatRupiah(t.amount)}
-                    </td>
-                    <td className="px-6 py-4 text-center">
-                      <div className="flex items-center justify-center gap-3">
-                        <button
-                          onClick={() => handleOpenEdit(t)}
-                          className="text-amber-500 hover:text-amber-700 transition cursor-pointer"
-                          title="Edit Transaksi"
-                        >
-                          <Edit size={16} />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(t.id, t.type)}
-                          className="text-red-500 hover:text-red-700 transition cursor-pointer"
-                          title="Hapus Transaksi"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </td>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {isLoading ? (
+                  <tr>
+                    <td colSpan="4" className="py-8 text-center text-gray-500 font-medium">Memuat data...</td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ) : transactions.filter(t => t.type === "in").length === 0 ? (
+                  <tr>
+                    <td colSpan="4" className="py-8 text-center text-gray-500 font-medium">Belum ada riwayat pemasukan.</td>
+                  </tr>
+                ) : (
+                  transactions.filter(t => t.type === "in").map((t) => (
+                    <tr key={`in-${t.id}`} className="hover:bg-gray-50 transition-colors">
+                      <td className="px-4 py-3 text-gray-500 text-xs">{formatDate(t.date)}</td>
+                      <td className="px-4 py-3 font-semibold text-gray-800">
+                        {t.description}
+                        <div className="text-[10px] text-gray-400 font-normal mt-0.5">{t.category}</div>
+                      </td>
+                      <td className="px-4 py-3 text-right font-bold text-green-600">
+                        + {formatRupiah(t.amount)}
+                      </td>
+                      <td className="px-4 py-3 text-center">
+                        <div className="flex items-center justify-center gap-2">
+                          <button onClick={() => handleOpenEdit(t)} className="text-amber-500 hover:text-amber-700 transition" title="Edit">
+                            <Edit size={14} />
+                          </button>
+                          <button onClick={() => handleDelete(t.id, t.type)} className="text-red-500 hover:text-red-700 transition" title="Hapus">
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
+
+        {/* Tabel Pengeluaran */}
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+          <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-red-50/50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-red-100 text-red-600 rounded-lg">
+                <TrendingDown size={20} />
+              </div>
+              <h3 className="font-bold text-gray-800">Riwayat Pengeluaran</h3>
+            </div>
+          </div>
+          <div className="w-full overflow-x-auto flex-1">
+            <table className="w-full text-left text-sm min-w-max">
+              <thead className="bg-gray-50 text-gray-400 font-bold uppercase text-[10px]">
+                <tr>
+                  <th className="px-4 py-3">Tanggal</th>
+                  <th className="px-4 py-3">Keterangan</th>
+                  <th className="px-4 py-3 text-right">Nominal</th>
+                  <th className="px-4 py-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {isLoading ? (
+                  <tr>
+                    <td colSpan="4" className="py-8 text-center text-gray-500 font-medium">Memuat data...</td>
+                  </tr>
+                ) : transactions.filter(t => t.type === "out").length === 0 ? (
+                  <tr>
+                    <td colSpan="4" className="py-8 text-center text-gray-500 font-medium">Belum ada riwayat pengeluaran.</td>
+                  </tr>
+                ) : (
+                  transactions.filter(t => t.type === "out").map((t) => (
+                    <tr key={`out-${t.id}`} className="hover:bg-gray-50 transition-colors">
+                      <td className="px-4 py-3 text-gray-500 text-xs">{formatDate(t.date)}</td>
+                      <td className="px-4 py-3 font-semibold text-gray-800">
+                        {t.description}
+                        <div className="text-[10px] text-gray-400 font-normal mt-0.5">{t.category}</div>
+                      </td>
+                      <td className="px-4 py-3 text-right font-bold text-red-600">
+                        - {formatRupiah(t.amount)}
+                      </td>
+                      <td className="px-4 py-3 text-center">
+                        <div className="flex items-center justify-center gap-2">
+                          <button onClick={() => handleOpenEdit(t)} className="text-amber-500 hover:text-amber-700 transition" title="Edit">
+                            <Edit size={14} />
+                          </button>
+                          <button onClick={() => handleDelete(t.id, t.type)} className="text-red-500 hover:text-red-700 transition" title="Hapus">
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
       </div>
 
       {/* ========================================== */}
